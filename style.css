@@ -1,6 +1,9 @@
 body{
     background-color: #14532d;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 #die{
@@ -29,4 +32,17 @@ main{
     border-radius: 15px;
     margin-left: auto;
     margin-right: auto; 
+    flex: 1;
+}
+footer {
+    background-color: #0b3d22;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 0;
+}
+
+footer img {
+    width: 35px;
+    height: 35px;
 }
