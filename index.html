@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Roll The Dice</title>
+
+	<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+
+<!-- only learned that main tag is basically just a div but fancy and just tells the website that this is the main content for the page -->
+
+	<main>
+  <h1 style="color: darkred">Roll the Dice</h1>
+  <p style="color: white">Take a chance and see if luck is on your side!</p>
+
+  <img id="die" src="images/dice-six-faces-one.png" alt="Dice showing 1">
+    
+  
+
+  <p id="message" style="color: white">Click Roll to play!</p>
+
+  <button id="rollbtn" type="button">Roll Dice</button>
+  <button id="resetbtn" type="button">Reset Dice</button>
+</main>
+
+
+ 
+<script type="text/javascript">
+
+
+	// these are my variables that are storing the elements so I can use them in my functions to change the image and message when the dice is rolled or reset.
+
+	let die = document.getElementById("die")
+
+	let message = document.getElementById("message")
+	// stop forgetting document. at the start
+
+	let diceRollResult = 0
+
+
+
+
+	// 	START
+
+	// DISPLAY "Roll The Dice"
+	// DISPLAY dice image showing 1
+	// DISPLAY "Click Roll to play!"
+	// DISPLAY Roll Dice button
+	// DISPLAY Reset Dice button
+
+	// WHEN Roll Dice button is clicked
+
+	// GENERATE a random number between 1 and 6
+	// STORE the number in diceRollResult
+
+	//  IF diceRollResult = 1 THEN
+	//  DISPLAY dice image showing 1
+	//  DISPLAY "Unlucky! You Rolled A 1"
+
+	// ELSE IF diceRollResult = 2 THEN
+	// DISPLAY dice image showing 2
+	//  DISPLAY "You Rolled A 2"
+
+	// ELSE IF diceRollResult = 3 THEN
+	// DISPLAY dice image showing 3
+	// DISPLAY "You Rolled A 3"
+
+	// ELSE IF diceRollResult = 4 THEN
+	// DISPLAY dice image showing 4
+	// DISPLAY "You Rolled A 4"
+
+	// ELSE IF diceRollResult = 5 THEN
+	// DISPLAY dice image showing 5
+	// DISPLAY "You Rolled A 5"
+
+	// ELSE IF diceRollResult = 6 THEN
+	// DISPLAY dice image showing 6
+	// DISPLAY "Congratulations! You Rolled A 6"
+
+	// END IF
+
+	// WHEN Reset Dice button is clicked
+
+	// SET diceRollResult = 0
+	// DISPLAY dice image showing 1
+	// DISPLAY "Click Roll to play!"
+
+	// END
+
+
+	// ^ I wrote this pseudocode before at the start but im not sure if you wanted it in a word doc or my html file itself so i've put the updated psuedocode in the word doc.
+
+
+	// handles actually rolling the dice and displaying the correct image and message for whatever number is rolled.
+	function rollDice() {
+		diceRollResult = Math.floor(Math.random() * 6) + 1
+		// also ^ this actually does the random number for the dice roll 
+		if (diceRollResult === 1) {
+			die.src = "images/dice-six-faces-one.png"
+			die.alt = "dice showing a 1"
+		} else if (diceRollResult === 2) {
+			die.src = "images/dice-six-faces-two.png"
+			die.alt = "dice showing a 2"
+		} else if (diceRollResult === 3) {
+			die.src = "images/dice-six-faces-three.png"
+			die.alt = "dice showing a 3"
+		} else if (diceRollResult === 4) {
+			die.src = "images/dice-six-faces-four.png"
+			die.alt = "dice showing a 4"
+		} else if (diceRollResult === 5) {
+			die.src = "images/dice-six-faces-five.png"
+			die.alt = "dice showing a 5"
+		} else if (diceRollResult === 6) {
+			die.src = "images/dice-six-faces-six.png"
+			die.alt = "dice showing a 6"
+		}		
+
+		// Display the message for whatever number the dice result is
+	if (diceRollResult === 1) {
+		message.textContent = "Unlucky! You Rolled A 1"
+	} 	else if (diceRollResult === 6) {
+		message.textContent = "Congratulations! You Rolled A 6"
+	} 	else {
+		message.textContent = "You Rolled A " + diceRollResult
+	}
+	
+// the whole if, else, else if could be made shorter with just a switch statement but brief says if,else and else if so I did it that way. 
+	
+}
+
+// handling the reset button to reset the dice and message back to the fresh state the website is when you are to refresh it or first load it.
+	function resetDice() {
+		diceRollResult = 0
+		die.src = "images/dice-six-faces-one.png"
+		die.alt = "dice showing a 1"
+		message.textContent = "Click Roll to play!"
+	}
+	
+// was missing document. at the start thats why there was errors
+
+// buttons now work with their intended functions both now on click either roll the dice or reset the dice and messages
+	document.getElementById("rollbtn").addEventListener("click", rollDice)
+	document.getElementById("resetbtn").addEventListener("click", resetDice)
+
+
+
+</script>
+
+
+</body>
+</html>
